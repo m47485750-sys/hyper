@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum Role { CUSTOMER COURIER WAREHOUSE ADMIN }
+enum OrderStatus { NEW ACCEPTED PREPARING READY_FOR_PICKUP PICKED_UP DELIVERED CANCELLED }
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  phone        String   @unique
+  address      String?
+  role         Role     @default(CUSTOMER)
+  orders       Order[]  @relation("CustomerOrders")
+  deliveries   Order[]  @relation("CourierOrders")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+model Category {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  products Product[]
+}
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  brand       String
+  description String   @default("")
+  price       Int
+  stock       Int      @default(0)
+  image       String?
+  emoji       String   @default("🛒")
+  pitch       Float    @default(0)
+  yaw         Float    @default(0)
+  active      Boolean  @default(true)
+  categoryId  String?
+  category    Category? @relation(fields: [categoryId], references: [id])
+  items       OrderItem[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+model Order {
+  id          String      @id @default(cuid())
+  customerId  String
+  customer    User        @relation("CustomerOrders", fields: [customerId], references: [id])
+  courierId   String?
+  courier     User?       @relation("CourierOrders", fields: [courierId], references: [id])
+  status      OrderStatus @default(NEW)
+  total       Int
+  address     String
+  phone       String
+  notes       String?
+  items       OrderItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  unitPrice Int
+}

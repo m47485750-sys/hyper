@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سوپرمارکت آنلاین | فروشگاه ۳۶۰ درجه</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🛒 سوپرمارکت من</div>
+  <div class="search"><input id="search" placeholder="جست‌وجوی شیر، رب، روغن و..."><button id="searchBtn">جست‌وجو</button></div>
+  <button class="cart-button" id="cartOpen">سبد خرید <span id="cartCount">۰</span></button>
+</header>
+<nav class="categories" id="categories">
+  <button data-category="همه">همه محصولات</button><button data-category="لبنیات">لبنیات</button>
+  <button data-category="کنسرو و رب">کنسرو و رب</button><button data-category="خشکبار و حبوبات">خشکبار و حبوبات</button>
+  <button data-category="روغن و مواد غذایی">روغن و مواد غذایی</button>
+</nav>
+<main>
+  <section class="intro">
+    <div><h1>داخل فروشگاه قدم بزن!</h1><p>نمای ۳۶۰ درجه را بچرخان، روی محصولات داخل قفسه کلیک کن و به سبد خریدت اضافه کن.</p></div>
+    <span class="demo-tag">نسخه نمایشی</span>
+  </section>
+  <section class="tour-wrap">
+    <div class="tour-head"><div><h2>نمای ۳۶۰ درجه سوپرمارکت</h2><small>برای چرخاندن، تصویر را با موس یا انگشت بکش. روی نشانگرهای محصول بزن.</small></div><span class="live">● فروشگاه مجازی</span></div>
+    <div id="panorama"></div>
+    <div class="tour-hint">↔ برای چرخاندن بکشید · روی نقاط محصول کلیک کنید</div>
+  </section>
+  <section class="catalog">
+    <div class="section-title"><div><h2>محصولات فروشگاه</h2><p>محصولات نمونه؛ بعداً از پنل انبارداری مدیریت می‌شوند.</p></div><span id="resultCount"></span></div>
+    <div class="products" id="products"></div>
+  </section>
+</main>
+<div class="modal-backdrop" id="productModal">
+  <article class="modal">
+    <button class="close" data-close="productModal">×</button>
+    <div class="product-emoji" id="modalEmoji">🥛</div>
+    <div><span class="pill" id="modalCategory"></span><h2 id="modalName"></h2><p class="brandline" id="modalBrand"></p>
+      <p id="modalDescription"></p><div class="price-row"><strong id="modalPrice"></strong><span id="modalStock"></span></div>
+      <button class="primary" id="modalAdd">افزودن به سبد خرید</button>
+    </div>
+  </article>
+</div>
+<div class="modal-backdrop" id="cartModal">
+  <article class="modal cart-modal"><button class="close" data-close="cartModal">×</button><h2>سبد خرید شما</h2><div id="cartItems"></div><div class="cart-total" id="cartTotal"></div><button class="primary" id="checkout">ادامه و ورود / ثبت‌نام</button></article>
+</div>
+<div class="toast" id="toast"></div>
+<footer>این نسخه صرفاً نمونه رابط کاربری است؛ برای خرید واقعی، ثبت‌نام امن، پرداخت، پنل پیک و انبارداری باید به بک‌اند و پایگاه داده متصل شود.</footer>
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body></html>
